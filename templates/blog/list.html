@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Trail stories and trek planning tips | TrekNepal{% endblock %}
+{% block description %}Read trail stories, packing lists and planning advice for trekking in Nepal.{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="h2 mb-3">Blog</h1>
+  <form id="filters" class="row g-2 mb-3" role="search">
+    <div class="col-12 col-md-6">
+      <label class="visually-hidden" for="search">Search posts</label>
+      <input id="search" type="search" class="form-control" placeholder="Search posts">
+    </div>
+  </form>
+  <div id="categories" class="d-flex flex-wrap gap-2 mb-4" aria-label="Categories"></div>
+  <p id="result-count" class="text-muted small" aria-live="polite"></p>
+  <div id="post-grid" class="row g-4"></div>
+  <nav id="pager" class="mt-4" aria-label="Post pages"></nav>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/blog.js' %}"></script>{% endblock %}

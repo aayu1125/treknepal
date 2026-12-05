@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Nepal treks: routes, difficulty and ratings | TrekNepal{% endblock %}
+{% block description %}Browse Nepal trekking routes by region and difficulty, with duration, altitude, best season and hiker ratings.{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="h2 mb-3">Treks</h1>
+  <form id="filters" class="row g-2 mb-4" role="search">
+    <div class="col-12 col-md-4">
+      <label class="visually-hidden" for="search">Search treks</label>
+      <input id="search" type="search" class="form-control" placeholder="Search by name or region">
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="visually-hidden" for="region">Region</label>
+      <select id="region" class="form-select"><option value="">All regions</option></select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="visually-hidden" for="difficulty">Difficulty</label>
+      <select id="difficulty" class="form-select">
+        <option value="">Any difficulty</option>
+        <option value="easy">Easy</option>
+        <option value="moderate">Moderate</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+    <div class="col-8 col-md-3">
+      <label class="visually-hidden" for="ordering">Sort by</label>
+      <select id="ordering" class="form-select">
+        <option value="name">Name</option>
+        <option value="-average_rating,-review_count">Top rated</option>
+        <option value="duration_days">Shortest first</option>
+        <option value="-max_altitude_m">Highest first</option>
+      </select>
+    </div>
+    <div class="col-4 col-md-1"><button type="button" id="reset" class="btn btn-outline-dark w-100">Reset</button></div>
+  </form>
+  <p id="result-count" class="text-muted small" aria-live="polite"></p>
+  <div id="trek-grid" class="row g-4"></div>
+  <nav id="pager" class="mt-4" aria-label="Trek pages"></nav>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/treks.js' %}"></script>{% endblock %}

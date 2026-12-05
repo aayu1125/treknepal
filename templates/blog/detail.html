@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} | TrekNepal{% endblock %}
+{% block description %}{% firstof post.excerpt post.body|striptags as summary %}{{ summary|truncatechars:155 }}{% endblock %}
+{% block content %}
+<div id="post-page" data-slug="{{ post.slug }}">
+  <article class="container section post-page">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'blog-list' %}">Blog</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ post.title }}</li>
+    </ol></nav>
+
+    <div id="post-banner" class="mb-4"></div>
+    <div id="post"></div>
+    <hr class="my-5">
+    <section aria-labelledby="comments-title">
+      <h2 class="h4" id="comments-title">Comments</h2>
+      <div id="comment-form-box" class="mb-4"></div>
+      <div id="comments"></div>
+      <nav id="comments-pager" class="mt-3" aria-label="Comment pages"></nav>
+    </section>
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/post_detail.js' %}"></script>{% endblock %}

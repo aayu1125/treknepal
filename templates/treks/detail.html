@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ trek.name }}: {{ trek.duration_days }} days, {{ trek.max_altitude_m }} m | TrekNepal{% endblock %}
+{% block description %}{{ trek.description|truncatechars:155 }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">{% endblock %}
+{% block content %}
+<div id="trek-page" data-slug="{{ trek.slug }}">
+  <section class="container section">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'trek-list' %}">Treks</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ trek.name }}</li>
+    </ol></nav>
+
+    <div id="trek-banner" class="mb-4"></div>
+
+    <div id="trek-detail"></div>
+
+    <div class="row g-5 mt-1">
+      <div class="col-lg-7">
+        <h2 class="h4">Reviews</h2>
+        <div id="review-form-box" class="mb-4"></div>
+        <div id="reviews"></div>
+        <nav id="reviews-pager" class="mt-3" aria-label="Review pages"></nav>
+      </div>
+      <div class="col-lg-5">
+        <div id="map-box" class="d-none mb-4">
+          <h2 class="h4">Where it is</h2>
+          <div id="map"></div>
+          <p class="text-muted small mt-1">Main destination, approximate position. Map by OpenStreetMap contributors.</p>
+        </div>
+        <h2 class="h4">Related blog posts</h2>
+        <div id="related-posts"></div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="{% static 'js/trek_detail.js' %}"></script>
+{% endblock %}

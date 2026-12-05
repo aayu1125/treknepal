@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4a86"/><stop offset="0.55" stop-color="#e58a7b"/><stop offset="1" stop-color="#f8c27a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="500" fill="url(#sky)"/>
+<circle cx="560" cy="300" r="88.4" fill="url(#glow)"/>
+<circle cx="560" cy="300" r="34" fill="#ffe2a8"/>
+<polygon points="-10,332 94,253 180,190 255,249 330,332" fill="#d9a1a8" opacity="0.95"/>
+<polygon points="210,332 326,241 420,150 520,231 620,332" fill="#d9a1a8" opacity="0.95"/>
+<polygon points="460,332 564,258 650,200 735,248 820,332" fill="#d9a1a8" opacity="0.95"/>
+<rect x="0" y="330" width="800" height="170" fill="#d9a1a8" opacity="0.95"/>
+<polygon points="180,190 225,232 200,240 174,229 148,242 123,232" fill="#fff4ee" opacity="0.95"/>
+<polygon points="420,150 480,204 449,216 418,198 388,215 357,204" fill="#fff4ee" opacity="0.95"/>
+<polygon points="650,200 701,239 674,247 647,234 620,251 593,239" fill="#fff4ee" opacity="0.95"/>
+<polygon points="-120,382 -10,322 80,260 165,322 250,382" fill="#7a6a92" opacity="1"/>
+<polygon points="170,382 274,308 360,250 455,306 550,382" fill="#7a6a92" opacity="1"/>
+<polygon points="390,382 511,312 610,270 700,327 790,382" fill="#7a6a92" opacity="1"/>
+<rect x="0" y="380" width="800" height="120" fill="#7a6a92" opacity="1"/>
+<polygon points="-100,432 21,387 120,340 220,391 320,432" fill="#2d4757" opacity="1"/>
+<polygon points="200,432 343,398 460,350 570,389 680,432" fill="#2d4757" opacity="1"/>
+<polygon points="530,432 640,385 730,335 840,394 950,432" fill="#2d4757" opacity="1"/>
+<rect x="0" y="430" width="800" height="70" fill="#2d4757" opacity="1"/>
+<polygon points="-260,472 -117,437 0,410 120,436 240,472" fill="#1d3340" opacity="1"/>
+<polygon points="100,472 265,450 400,420 530,441 660,472" fill="#1d3340" opacity="1"/>
+<polygon points="540,472 683,435 800,405 920,438 1040,472" fill="#1d3340" opacity="1"/>
+<rect x="0" y="470" width="800" height="30" fill="#1d3340" opacity="1"/>
+<g fill="#e0607e" opacity=".85"><circle cx="90" cy="470" r="5"/><circle cx="150" cy="480" r="6"/><circle cx="300" cy="476" r="5"/><circle cx="520" cy="482" r="6"/><circle cx="660" cy="474" r="5"/></g>
+</svg>

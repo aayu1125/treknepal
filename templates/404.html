@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Page not found | TrekNepal{% endblock %}
+{% block description %}This page could not be found.{% endblock %}
+{% block content %}
+<section class="container py-5 text-center">
+  <p class="display-3 mb-1">404</p>
+  <h1 class="h3">This trail doesn't lead anywhere</h1>
+  <p class="text-muted">The page you are looking for has moved or never existed.</p>
+  <a class="btn btn-flag me-2" href="/treks/">Browse treks</a>
+  <a class="btn btn-outline-dark" href="/">Go home</a>
+</section>
+{% endblock %}

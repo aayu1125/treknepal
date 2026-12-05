@@ -1,0 +1,128 @@
+/* TrekNepal styles. Bootstrap 5 does the layout; this file adds colours, photos and small touches. */
+:root {
+  --ink: #12232e;
+  --river: #1b6b7b;
+  --flag: #b3243b;
+  --flag-dark: #8f1c2f;
+  --marigold: #f0b429;
+  --line: #d9e1e5;
+  --muted: #566872;
+  --bs-body-font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: #f4f7f8;
+  --bs-link-color: var(--river);
+  --bs-link-hover-color: #134d59;
+}
+
+body { line-height: 1.6; }
+h1, h2, h3, h4, .navbar-brand { font-family: "Literata", Georgia, serif; font-weight: 700; }
+.text-muted { color: var(--muted) !important; }
+.section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+
+/* Navbar and footer */
+.site-nav { background: var(--ink); }
+.site-nav .navbar-brand { font-size: 1.35rem; }
+.nav-user { color: rgba(255, 255, 255, .85); font-size: .95rem; }
+.site-footer { background: var(--ink); color: rgba(255, 255, 255, .75); padding: 1.5rem 0; font-size: .9rem; margin-top: 2rem; }
+
+.btn-flag { background: var(--flag); border-color: var(--flag); color: #fff; }
+.btn-flag:hover, .btn-flag:focus { background: var(--flag-dark); border-color: var(--flag-dark); color: #fff; }
+
+/* Home hero: text on the left, a photo on the right */
+.hero {
+  background: linear-gradient(rgba(10, 20, 35, .55), rgba(10, 20, 35, .85)), url("../img/hero.svg") center / cover;
+  color: #fff;
+  padding: 4.5rem 0;
+}
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); max-width: 16ch; }
+.hero .lead { max-width: 50ch; color: rgba(255, 255, 255, .88); margin-bottom: 1.75rem; }
+.hero-search { max-width: 520px; }
+.hero-photo {
+  width: 100%; height: auto; display: block; border-radius: 1rem;
+  border: 4px solid rgba(255, 255, 255, .18); box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+}
+
+.stats { background: #fff; border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
+.stat-number { font-family: "Literata", Georgia, serif; font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+
+/* Photos. Every image area uses .cover. An uploaded photo (inline style) replaces the illustration. */
+.cover {
+  background: url("../img/region-annapurna.svg") center / cover;
+  aspect-ratio: 16 / 10;
+  position: relative;
+}
+.cover.region-everest { background-image: url("../img/region-everest.svg"); }
+.cover.region-langtang { background-image: url("../img/region-langtang.svg"); }
+.cover.post-cover { background-image: url("../img/post.svg"); }
+.region-badge { position: absolute; left: .75rem; bottom: .75rem; }
+
+/* Photo banner at the top of trek and blog pages */
+.banner {
+  background: url("../img/region-annapurna.svg") center / cover;
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  border-radius: .75rem;
+  overflow: hidden;
+}
+.banner.region-everest { background-image: url("../img/region-everest.svg"); }
+.banner.region-langtang { background-image: url("../img/region-langtang.svg"); }
+.banner.post-cover { background-image: url("../img/post.svg"); }
+.banner .banner-text { width: 100%; padding: 4rem 1.5rem 1.25rem; background: linear-gradient(transparent, rgba(8, 16, 28, .85)); }
+.banner h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: 0; }
+
+.video-frame { border-radius: .5rem; overflow: hidden; background: #000; box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .15); }
+
+/* Region tiles on the home page */
+.region-tile {
+  display: flex; align-items: flex-end; height: 150px; border-radius: .5rem; overflow: hidden;
+  color: #fff; text-decoration: none; background: url("../img/region-annapurna.svg") center / cover;
+}
+.region-tile.region-everest { background-image: url("../img/region-everest.svg"); }
+.region-tile.region-langtang { background-image: url("../img/region-langtang.svg"); }
+.region-tile span { width: 100%; padding: 1.5rem 1rem .75rem; font-weight: 600; background: linear-gradient(transparent, rgba(8, 16, 28, .75)); }
+.region-tile:hover { color: #fff; filter: brightness(1.08); }
+
+/* Cards */
+.trek-card, .post-card { overflow: hidden; transition: transform .15s; }
+.trek-card:hover, .post-card:hover { transform: translateY(-3px); }
+.facts { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .9rem; color: var(--muted); }
+.facts i { margin-right: .25rem; }
+.stars { color: var(--marigold); white-space: nowrap; }
+.stars .bi-star { color: #c9d2d6; }
+.meta { color: var(--muted); font-size: .88rem; }
+
+/* Detail pages */
+.fact-box { background: #fff; border: 1px solid var(--line); border-radius: .5rem; padding: .85rem 1rem; height: 100%; }
+.fact-box .label { color: var(--muted); font-size: .85rem; }
+.fact-box .value { font-weight: 600; }
+#map { height: 280px; border-radius: .5rem; border: 1px solid var(--line); }
+
+/* Text written in the editor (headings, lists, images, quotes, tables) */
+.prose { max-width: 70ch; }
+.prose p { margin-bottom: 1.1rem; }
+.prose img { max-width: 100%; height: auto; border-radius: .5rem; }
+.prose figure { margin: 1.5rem 0; }
+.prose blockquote { border-left: 4px solid var(--river); padding-left: 1rem; color: var(--muted); }
+.prose table { width: 100%; margin-bottom: 1rem; border-collapse: collapse; }
+.prose th, .prose td { border: 1px solid var(--line); padding: .4rem .6rem; }
+.prose pre { background: #fff; border: 1px solid var(--line); padding: .75rem; border-radius: .5rem; }
+.post-page .prose { font-size: 1.08rem; line-height: 1.75; }
+.tag { display: inline-block; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .1rem .6rem; font-size: .8rem; color: var(--muted); margin-right: .3rem; }
+
+.review, .comment { border-top: 1px solid var(--line); padding: 1rem 0; }
+.review:first-child, .comment:first-child { border-top: 0; }
+
+/* Star picker for the review form */
+.star-picker { display: inline-flex; flex-direction: row-reverse; gap: .15rem; }
+.star-picker input { position: absolute; opacity: 0; }
+.star-picker label { font-size: 1.6rem; color: #c9d2d6; cursor: pointer; line-height: 1; }
+.star-picker input:checked ~ label, .star-picker label:hover, .star-picker label:hover ~ label { color: var(--marigold); }
+.star-picker input:focus-visible + label { outline: 2px solid var(--river); outline-offset: 2px; }
+
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .3rem .9rem; font-size: .9rem; color: var(--ink); }
+.chip:hover { border-color: var(--river); }
+.chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.page-link { color: var(--river); }
+.active > .page-link { background: var(--ink); border-color: var(--ink); }

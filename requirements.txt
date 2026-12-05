@@ -1,0 +1,16 @@
+Django>=5.2
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+django-jazzmin
+drf-yasg
+django-ckeditor-5
+setuptools
+dj-database-url
+psycopg[binary]
+whitenoise
+gunicorn
+cloudinary
+django-cloudinary-storage
+Pillow
+python-dotenv
