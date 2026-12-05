@@ -11,7 +11,7 @@ Visitors browse trekking routes and blog posts, logged-in users rate treks and c
 
 | Part | Tool |
 | --- | --- |
-| Backend | Django, Django REST Framework |
+| Backend | Django 5, Django REST Framework, django-filter |
 | Login for the API | JWT (djangorestframework-simplejwt) |
 | Admin theme | Jazzmin |
 | API documentation | Swagger and ReDoc (drf-yasg) |
@@ -26,31 +26,14 @@ Visitors browse trekking routes and blog posts, logged-in users rate treks and c
 
 ## Run it locally
 
-**With uv (as in class):**
-
 ```bash
-uv venv
-uv pip install -r requirements.txt
+uv sync
 copy .env.example .env             # Mac/Linux: cp .env.example .env
 # open .env and set SECRET_KEY to a long random string
-
 uv run python manage.py migrate
 uv run python manage.py seed
 uv run python manage.py createsuperuser
 uv run python manage.py runserver
-```
-
-**With venv and pip:**
-
-```bash
-python -m venv venv
-venv\Scripts\Activate.ps1          # Mac/Linux: source venv/bin/activate
-pip install -r requirements.txt
-copy .env.example .env
-python manage.py migrate
-python manage.py seed
-python manage.py createsuperuser
-python manage.py runserver
 ```
 
 Make a secret key with: `python -c "import secrets; print(secrets.token_urlsafe(50))"`
@@ -207,19 +190,45 @@ The mountain illustrations in `static/img/` (except `hero.jpg`) were drawn for t
 
 ## Screenshots
 
-Add these to `screenshots/`:
+### Home
 
-| Page | File |
-| --- | --- |
-| Home | `screenshots/home.png` |
-| Treks list with a filter | `screenshots/treks-filtered.png` |
-| Trek detail with map and reviews | `screenshots/trek-detail.png` |
-| Blog list | `screenshots/blog.png` |
-| Post detail with comments | `screenshots/post-detail.png` |
-| Login | `screenshots/login.png` |
-| Admin | `screenshots/admin.png` |
-| Mobile view | `screenshots/mobile.png` |
-| Swagger docs at `/swagger/` | `screenshots/swagger.png` |
+![Home](screenshots/home.png)
+
+### Treks list with a filter
+
+![Treks list with a filter](screenshots/treks-filtered.png)
+
+### Trek detail with reviews
+
+![Trek detail with reviews](screenshots/trek-detail.png)
+
+### Blog list
+
+![Blog list](screenshots/blog.png)
+
+### Post detail with comments
+
+![Post detail with comments](screenshots/post-detail.png)
+
+### Login
+
+![Login](screenshots/login.png)
+
+### Django admin
+
+![Django admin](screenshots/admin.png)
+
+### Mobile view
+
+![Mobile view](screenshots/mobile.png)
+
+### DRF browsable API
+
+![DRF browsable API](screenshots/browsable-api.png)
+
+### Swagger docs
+
+![Swagger docs](screenshots/swagger.png)
 
 ## Notes
 

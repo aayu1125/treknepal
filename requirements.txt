@@ -1,4 +1,4 @@
-Django>=5.2
+Django>=5.2,<6.0
 djangorestframework
 djangorestframework-simplejwt
 django-cors-headers
@@ -14,3 +14,4 @@ cloudinary
 django-cloudinary-storage
 Pillow
 python-dotenv
+django-filter

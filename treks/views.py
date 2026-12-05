@@ -16,24 +16,16 @@ class TrekViewSet(viewsets.ModelViewSet):
     serializer_class = TrekSerializer
     permission_classes = [IsStaffOrReadOnly]
     lookup_field = "slug"
+    filterset_fields = ["region", "difficulty"]  # ?region=Everest&difficulty=hard
     search_fields = ["name", "region", "description"]
     ordering_fields = ["average_rating", "review_count", "duration_days", "max_altitude_m", "name"]
 
     def get_queryset(self):
         # Add the average rating and the number of reviews to every trek.
-        queryset = Trek.objects.annotate(
+        return Trek.objects.annotate(
             average_rating=Coalesce(Avg("reviews__rating"), 0.0, output_field=FloatField()),
             review_count=Count("reviews"),
         ).order_by("name")
-
-        # Optional filters: /api/v1/treks/?region=Everest&difficulty=hard
-        region = self.request.query_params.get("region")
-        difficulty = self.request.query_params.get("difficulty")
-        if region:
-            queryset = queryset.filter(region__iexact=region)
-        if difficulty:
-            queryset = queryset.filter(difficulty=difficulty)
-        return queryset
 
     @action(detail=False, methods=["get"], pagination_class=None, filter_backends=[])
     def regions(self, request):

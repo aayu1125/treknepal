@@ -7,6 +7,7 @@
   const formBox = document.getElementById("review-form-box");
   const related = document.getElementById("related-posts");
   let page = 1;
+  let map = null;  // the map is created only once
 
   /* ---------- the trek itself ---------- */
   async function loadTrek() {
@@ -39,9 +40,9 @@
 
   // Leaflet map with one marker (only if the trek has a latitude and longitude)
   function showMap(t) {
-    if (t.latitude == null || t.longitude == null || typeof L === "undefined") return;
+    if (map || t.latitude == null || t.longitude == null || typeof L === "undefined") return;
     document.getElementById("map-box").classList.remove("d-none");
-    const map = L.map("map").setView([t.latitude, t.longitude], 9);
+    map = L.map("map").setView([t.latitude, t.longitude], 9);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18, attribution: "&copy; OpenStreetMap contributors",
     }).addTo(map);

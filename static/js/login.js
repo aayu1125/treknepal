@@ -6,7 +6,8 @@
   // Only allow same-site return paths such as /treks/poon-hill-trek/
   function nextPath() {
     const next = new URLSearchParams(location.search).get("next") || "/";
-    return next.startsWith("/") && !next.startsWith("//") ? next : "/";
+    const url = new URL(next, location.origin);
+    return url.origin === location.origin ? url.href : "/";
   }
 
   if (session.loggedIn) location.replace(nextPath());

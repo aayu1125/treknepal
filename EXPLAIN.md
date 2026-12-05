@@ -55,7 +55,7 @@ Users are Django's built-in `User`. Staff create accounts in the admin, so there
 
 - A **ModelViewSet** gives list, detail, create, update and delete in a few lines.
 - A **router** (`DefaultRouter`) makes the URLs from the viewsets.
-- **Filtering** is done inside `get_queryset` by reading `request.query_params`, like in the class project. Example: `/api/v1/treks/?region=Everest&difficulty=hard`.
+- **Filtering:** treks use **django-filter** (`filterset_fields`), for example `/api/v1/treks/?region=Everest&difficulty=hard`. Posts read `?category=` and `?trek=` from `request.query_params` inside `get_queryset`.
 - **Search and ordering** use DRF's `SearchFilter` and `OrderingFilter`.
 - **Average rating:** the queryset uses `annotate(Avg("reviews__rating"))`, so ordering by rating happens in the database.
 - **Pagination:** 9 items per page.

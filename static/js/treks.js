@@ -48,6 +48,7 @@
     const url = new URLSearchParams(location.search);
     search.value = url.get("search") || "";
     region.value = url.get("region") || "";
+    difficulty.value = url.get("difficulty") || "";
     ordering.value = url.get("ordering") || "name";
     if (!ordering.value) ordering.value = "name";
     loadTreks();

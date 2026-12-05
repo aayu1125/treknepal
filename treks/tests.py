@@ -30,7 +30,7 @@ class TrekAPITests(APITestCase):
         self.assertEqual(self.trek.slug, "poon-hill-trek")
 
     def test_filter_by_region_and_difficulty(self):
-        response = self.client.get("/api/v1/treks/?region=annapurna")
+        response = self.client.get("/api/v1/treks/?region=Annapurna")
         self.assertEqual([t["slug"] for t in response.data["results"]], ["poon-hill-trek"])
         response = self.client.get("/api/v1/treks/?difficulty=hard")
         self.assertEqual([t["slug"] for t in response.data["results"]], ["everest-base-camp"])
